@@ -65,7 +65,7 @@ for p in projects:
         git remote set-url origin "$GITHUB_AUTH_URL" 2>/dev/null
 
         if git fetch --all --prune --quiet 2>/dev/null; then
-            if git push gitlab --mirror --quiet 2>/dev/null; then
+            if git push gitlab --all --force --quiet 2>/dev/null && git push gitlab --tags --force --quiet 2>/dev/null; then
                 SUCCESS=$((SUCCESS + 1))
             else
                 log "  FAIL push $GL_PATH"
