@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-CRON_SCHEDULE="${SYNC_CRON:-0 2 * * *}"
+CRON_SCHEDULE="${SYNC_CRON:-0 */6 * * *}"
 
 mkdir -p /data/repos
 
